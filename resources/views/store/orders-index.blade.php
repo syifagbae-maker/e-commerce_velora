@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesanan Saya | VELORA</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Nunito Sans',sans-serif;color:#40313d;background:linear-gradient(145deg,#fff3f8,#fbedf4,#fff8fb);min-height:100vh}a{text-decoration:none;color:inherit}.top{background:linear-gradient(90deg,#df8bad,#e9a3bd);color:white;text-align:center;padding:10px;font-size:11px;font-weight:900;letter-spacing:1px}.head{background:#fffafdee;border-bottom:1px solid #f0dce6}.headin{max-width:1050px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center}.logo{font:700 29px 'Playfair Display',serif;color:#d9438e;letter-spacing:2px}.back{font-size:13px;font-weight:900;color:#bd3d81}.wrap{max-width:1000px;margin:38px auto;padding:0 20px 60px}.eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:#bd4b88}h1{margin:7px 0;color:#3c2e39}.sub{color:#897a85;font-size:13px;margin:0 0 22px}.panel{background:#ffffffed;border:1px solid #f0dce6;border-radius:15px;overflow:hidden;box-shadow:0 8px 24px #70415b0d}.order{padding:19px 22px;border-bottom:1px solid #f4e8ee;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.order:last-child{border:0}.muted{color:#897a85;font-size:12px}.number{font-weight:900;color:#493744}.amount{font-weight:900;color:#c93681;margin-top:6px}.status{display:inline-block;border-radius:30px;padding:6px 11px;background:#fff0f6;color:#bd3d81;font-size:11px;font-weight:900;text-transform:capitalize}.detail{display:inline-block;background:linear-gradient(100deg,#df3e8b,#c62c7b);color:white;padding:10px 16px;border-radius:8px;font-size:11px;font-weight:900}.empty{text-align:center;padding:50px 20px;color:#897a85}.empty a{display:inline-block;margin-top:14px;background:#d9438e;color:white;padding:11px 18px;border-radius:25px;font-weight:900;font-size:12px}.pagination{padding:18px}.success{background:#f0fff5;color:#247747;padding:13px 16px;border-radius:9px;margin-bottom:15px;font-size:13px}footer{text-align:center;padding:22px;background:#55394e;color:#ead9e3;font-size:11px}@media(max-width:560px){.wrap{margin-top:25px;padding:0 13px 40px}.headin{padding:15px}.logo{font-size:24px}}
+</style></head><body>
+<div class="top">✦ VELORA BEAUTY — YOUR BEAUTY, YOUR WAY ✦</div>
+<header class="head"><div class="headin"><a class="logo" href="{{ route('home') }}">✦ VELORA</a><a class="back" href="{{ route('home') }}">← Kembali Belanja</a></div></header>
+<main class="wrap"><div class="eyebrow">YOUR PURCHASES</div><h1>Pesanan Saya ♡</h1><p class="sub">Pantau semua pesanan dan perkembangan status pengirimanmu.</p>
+@if(session('success'))<div class="success">{{ session('success') }}</div>@endif
+<section class="panel">
+@forelse($orders as $order)
+<article class="order"><div><div class="muted">Nomor Pesanan</div><div class="number">{{ $order->order_number }}</div><div class="muted" style="margin-top:5px">{{ $order->ordered_at ? \Carbon\Carbon::parse($order->ordered_at)->format('d M Y, H:i') : '-' }}</div></div><div><span class="status">{{ str_replace('_',' ', $order->order_status) }}</span><div class="amount">Rp {{ number_format($order->total_amount,0,',','.') }}</div></div><a class="detail" href="{{ route('customer.orders.show',$order->id) }}">LIHAT DETAIL →</a></article>
+@empty<div class="empty">♡<br><br>Kamu belum memiliki pesanan.<br><a href="{{ route('home') }}">Mulai Belanja</a></div>@endforelse
+</section><div class="pagination">{{ $orders->links() }}</div></main>
+<footer>© {{ date('Y') }} VELORA Beauty & Care.</footer></body></html>
